@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Czołgi — remake 20 lat później</title>
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="game"></canvas>
+      <div id="menu" class="overlay">
+        <h1>Czołgi</h1>
+        <p class="subtitle">remake gry taty, 20 lat później</p>
+        <fieldset>
+          <legend>Tryb</legend>
+          <label><input type="radio" name="mode" value="pvc" checked /> Gracz vs komputer</label>
+          <label><input type="radio" name="mode" value="pvp" /> Gracz vs gracz</label>
+        </fieldset>
+        <label id="difficulty-row">Poziom
+          <select id="difficulty">
+            <option value="easy">łatwy</option>
+            <option value="medium" selected>średni</option>
+            <option value="hard">trudny</option>
+          </select>
+        </label>
+        <label>Liczba rund
+          <input id="rounds" type="number" min="1" max="9" value="3" />
+        </label>
+        <button id="start">Start</button>
+        <p class="help">↑ / ↓ — lufa &nbsp;·&nbsp; trzymaj spację — siła, puść — strzał</p>
+      </div>
+      <div id="banner" class="overlay hidden">
+        <h2 id="banner-text"></h2>
+        <button id="banner-button"></button>
+      </div>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

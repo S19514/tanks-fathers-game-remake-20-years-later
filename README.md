@@ -1,27 +1,29 @@
-# Czołgi - remake gry taty, 20 lat później
+# Tanks - a remake of my dad's game, 20 years later
 
-Prosta gra artyleryjska w przeglądarce. Dwa czołgi stoją w rogach ekranu, między nimi wzgórze, wieje wiatr. Ustawiasz lufę, ładujesz siłę spacją i strzelasz na wyczucie — toru lotu nie widać.
+A simple artillery game that runs in the browser. Two tanks sit on opposite sides of the screen with a hill between them, and there's wind. You aim the barrel, hold space to build up power and fire by feel - the shot's path isn't shown.
 
-## Uruchomienie
+Play it here: https://s19514.github.io/tanks-fathers-game-remake-20-years-later/
+
+## Running locally
 
 ```
 npm install
 npm run dev
 ```
 
-Build produkcyjny (np. pod GitHub Pages): `npm run build` → katalog `dist/` (ścieżki względne, działa z dowolnego podkatalogu).
+Production build: `npm run build` -> output goes to `dist/`. Paths are relative, so it works from any subfolder (e.g. GitHub Pages).
 
-Testy logiki: `npm test`.
+Tests: `npm test`
 
-## Sterowanie
+## Controls
 
-- **↑ / ↓** — podnieś / opuść lufę
-- **Spacja** — trzymaj, żeby naładować siłę; puść, żeby strzelić
-- **Enter** — dalej po zakończeniu rundy / meczu
+- **Up / Down arrow** - raise / lower the barrel
+- **Space** - hold to charge power, release to fire
+- **Enter** - continue after a round or match ends
 
-## Zasady
+## Rules
 
-- Tryby: gracz vs komputer (łatwy / średni / trudny) albo dwóch graczy na jednej klawiaturze.
-- Każdy czołg ma 3 życia na rundę; runda kończy się po 3 trafieniach.
-- Liczba rund do wyboru (1–9, domyślnie 3). Wygrywa ten, kto wygra więcej rund.
-- Wzgórze i wiatr losują się na początku każdej rundy.
+- Modes: player vs computer (easy, medium or hard) or two players on one keyboard.
+- Each tank has 3 lives per round, so a round ends after 3 hits.
+- You pick the number of rounds (1-9, default 3). Whoever wins more rounds wins the match.
+- The hill and wind are randomized at the start of every round.

@@ -5,6 +5,7 @@ import {
   applyCommand,
   applyOffTurn,
   bindKeyboard,
+  bindTouch,
   firePower,
   newControls,
   resumeTurn,
@@ -332,6 +333,7 @@ function frame(now: number): void {
 }
 
 bindKeyboard(window, onCommand);
+bindTouch(el<HTMLDivElement>('#touch-controls'), onCommand);
 window.addEventListener('keydown', (e) => {
   if (e.code === 'Enter' && !banner.classList.contains('hidden')) {
     continueFromBanner();

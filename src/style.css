@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #111; color: #f4f1e8; font-family: system-ui, sans-serif; overflow: hidden; }
-#stage { position: relative; width: 100vw; height: 100vh; display: grid; place-items: center; }
+#stage { position: relative; width: 100vw; height: 100vh; height: 100dvh; display: grid; place-items: center; touch-action: none; }
 canvas { display: block; image-rendering: auto; }
 .overlay { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 36px; background: rgba(20, 24, 20, 0.92); border: 2px solid #6a8f4e; border-radius: 10px; min-width: 320px; }
 .overlay.hidden { display: none; }
@@ -13,3 +13,20 @@ input[type=number] { width: 64px; }
 button { font-size: 18px; padding: 8px 28px; border: 0; border-radius: 6px; background: #6a8f4e; color: #fff; cursor: pointer; }
 button:hover { background: #7fa85f; }
 .help { margin: 4px 0 0; font-size: 13px; opacity: 0.7; }
+
+/* Touch controls: only on touchscreens, only during a match */
+.touch-only, #touch-controls, #rotate-hint { display: none; }
+#touch-controls { position: absolute; inset: 0; pointer-events: none; justify-content: space-between; align-items: center; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+.touch-aim { display: flex; flex-direction: column; gap: 14px; }
+.touch-btn { pointer-events: auto; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(20, 24, 20, 0.45); border: 2px solid rgba(244, 241, 232, 0.6); color: #f4f1e8; font-size: 26px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.touch-fire { width: 84px; height: 84px; font-size: 15px; font-weight: bold; letter-spacing: 1px; background: rgba(160, 50, 40, 0.55); }
+.touch-btn.pressed { background: rgba(244, 241, 232, 0.35); transform: scale(0.94); }
+@media (pointer: coarse) {
+  .touch-only { display: block; }
+  .keyboard-only { display: none; }
+  #touch-controls { display: flex; }
+  #menu:not(.hidden) ~ #touch-controls { display: none; }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #rotate-hint { display: block; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 6px; background: rgba(20, 24, 20, 0.85); font-size: 14px; pointer-events: none; }
+}

@@ -2,7 +2,7 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Czołgi — remake 20 lat później</title>
   </head>
   <body>
@@ -27,12 +27,21 @@
           <input id="rounds" type="number" min="1" max="9" value="3" />
         </label>
         <button id="start">Start</button>
-        <p class="help">↑ / ↓ — lufa &nbsp;·&nbsp; trzymaj spację — siła, puść — strzał</p>
+        <p class="help touch-only">▲ / ▼ - lufa &nbsp;·&nbsp; trzymaj STRZAŁ - siła, puść - strzał</p>
+        <p class="help keyboard-only">↑ / ↓ — lufa &nbsp;·&nbsp; trzymaj spację — siła, puść — strzał</p>
       </div>
       <div id="banner" class="overlay hidden">
         <h2 id="banner-text"></h2>
         <button id="banner-button"></button>
       </div>
+      <div id="touch-controls" aria-hidden="true">
+        <div class="touch-aim">
+          <div class="touch-btn" data-touch="aimUp">▲</div>
+          <div class="touch-btn" data-touch="aimDown">▼</div>
+        </div>
+        <div class="touch-btn touch-fire" data-touch="fire">STRZAŁ</div>
+      </div>
+      <div id="rotate-hint">Obróć telefon poziomo</div>
     </main>
     <script type="module" src="./src/main.ts"></script>
   </body>

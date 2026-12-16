@@ -1,5 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { applyCommand, applyOffTurn, firePower, isFormField, keyToCommand, newControls, resumeTurn, tickCharge } from '../src/input';
+import { applyCommand, applyOffTurn, firePower, isFormField, keyToCommand, newControls, resumeTurn, tickCharge, touchToCommand } from '../src/input';
+
+describe('touch buttons', () => {
+  it('aim buttons hold and release like arrow keys', () => {
+    expect(touchToCommand('aimUp', 'down')).toEqual(['aimUp', true]);
+    expect(touchToCommand('aimUp', 'up')).toEqual(['aimUp', false]);
+    expect(touchToCommand('aimDown', 'cancel')).toEqual(['aimDown', false]);
+  });
+
+  it('fire button charges on press and fires on release like space', () => {
+    expect(touchToCommand('fire', 'down')).toEqual(['chargeStart', true]);
+    expect(touchToCommand('fire', 'up')).toEqual(['chargeRelease', false]);
+  });
+
+  it('a cancelled touch never fires', () => {
+    expect(touchToCommand('fire', 'cancel')).toEqual(['cancel', true]);
+    let c = tickCharge(applyCommand(newControls(), 'chargeStart', true), 0.5);
+    c = applyCommand(c, 'cancel', true);
+    expect(c.charging).toBe(false);
+    expect(c.charge).toBe(0);
+  });
+
+  it('unknown buttons are ignored', () => {
+    expect(touchToCommand('nope', 'down')).toBeNull();
+  });
+});
 
 describe('input', () => {
   it('repeated chargeStart keeps the charge', () => {

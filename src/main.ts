@@ -12,6 +12,7 @@ import {
   tickCharge, type Command, type Controls } from './input';
 import { checkOutcome, launch, step, type Projectile, type ShotOutcome, type Side, type Vec } from './physics';
 import { drawScene, EXPLOSION_SECONDS, fitCanvas } from './render';
+import { applyToPage, setLang, t, type Lang } from './i18n';
 import {
   createMatch,
   isComputer,
@@ -92,9 +93,9 @@ function selectedMode(): Mode {
 
 function names(s: MatchState): [string, string] {
   if (s.settings.mode === 'pvc') {
-    return ['Gracz', 'Komputer'];
+    return [t('player'), t('computer')];
   }
-  return ['Gracz 1', 'Gracz 2'];
+  return [t('player1'), t('player2')];
 }
 
 function updateMenu(): void {
@@ -132,17 +133,17 @@ function startMatch(): void {
 function showBanner(s: MatchState): void {
   const n = names(s);
   if (s.phase === 'roundOver' && s.lastRoundWinner !== null) {
-    bannerText.textContent = `Rundę ${s.round} wygrywa ${n[s.lastRoundWinner]}!`;
-    bannerButton.textContent = 'Następna runda (Enter)';
+    bannerText.textContent = t('roundWon', { round: s.round, name: n[s.lastRoundWinner] });
+    bannerButton.textContent = t('nextRound');
   } else {
     const w = matchWinner(s);
     const score = `${s.roundWins[0]} : ${s.roundWins[1]}`;
     if (w === 'draw') {
-      bannerText.textContent = `Remis ${score}`;
+      bannerText.textContent = t('draw', { score });
     } else if (w !== null) {
-      bannerText.textContent = `Wygrywa ${n[w]}! ${score}`;
+      bannerText.textContent = t('matchWon', { name: n[w], score });
     }
-    bannerButton.textContent = 'Zagraj ponownie (Enter)';
+    bannerButton.textContent = t('playAgain');
   }
   banner.classList.remove('hidden');
 }
@@ -344,5 +345,13 @@ document.querySelectorAll<HTMLInputElement>('input[name=mode]').forEach((input) 
 });
 startButton.addEventListener('click', startMatch);
 bannerButton.addEventListener('click', continueFromBanner);
+document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((button) => {
+  button.addEventListener('click', () => {
+    setLang(button.dataset.lang as Lang);
+    applyToPage(document);
+    button.blur();
+  });
+});
+applyToPage(document);
 updateMenu();
 requestAnimationFrame(frame);

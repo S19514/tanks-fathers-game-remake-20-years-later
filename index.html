@@ -3,32 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Czołgi — remake 20 lat później</title>
+    <title>Czołgi - remake gry taty, 20 lat później</title>
   </head>
   <body>
     <main id="stage">
       <canvas id="game"></canvas>
       <div id="menu" class="overlay">
-        <h1>Czołgi</h1>
-        <p class="subtitle">remake gry taty, 20 lat później</p>
+        <div id="lang-switch">
+          <button type="button" data-lang="pl">PL</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <h1 data-i18n="title">Czołgi</h1>
+        <p class="subtitle" data-i18n="subtitle">remake gry taty, 20 lat później</p>
         <fieldset>
-          <legend>Tryb</legend>
-          <label><input type="radio" name="mode" value="pvc" checked /> Gracz vs komputer</label>
-          <label><input type="radio" name="mode" value="pvp" /> Gracz vs gracz</label>
+          <legend data-i18n="mode">Tryb</legend>
+          <label><input type="radio" name="mode" value="pvc" checked /> <span data-i18n="modePvc">Gracz vs komputer</span></label>
+          <label><input type="radio" name="mode" value="pvp" /> <span data-i18n="modePvp">Gracz vs gracz</span></label>
         </fieldset>
-        <label id="difficulty-row">Poziom
+        <label id="difficulty-row"><span data-i18n="difficulty">Poziom</span>
           <select id="difficulty">
-            <option value="easy">łatwy</option>
-            <option value="medium" selected>średni</option>
-            <option value="hard">trudny</option>
+            <option value="easy" data-i18n="easy">łatwy</option>
+            <option value="medium" selected data-i18n="medium">średni</option>
+            <option value="hard" data-i18n="hard">trudny</option>
           </select>
         </label>
-        <label>Liczba rund
+        <label><span data-i18n="rounds">Liczba rund</span>
           <input id="rounds" type="number" min="1" max="9" value="3" />
         </label>
-        <button id="start">Start</button>
-        <p class="help touch-only">▲ / ▼ - lufa &nbsp;·&nbsp; trzymaj STRZAŁ - siła, puść - strzał</p>
-        <p class="help keyboard-only">↑ / ↓ — lufa &nbsp;·&nbsp; trzymaj spację — siła, puść — strzał</p>
+        <button id="start" data-i18n="start">Start</button>
+        <p class="help touch-only" data-i18n="helpTouch"></p>
+        <p class="help keyboard-only" data-i18n="helpKeys"></p>
       </div>
       <div id="banner" class="overlay hidden">
         <h2 id="banner-text"></h2>
@@ -39,9 +43,9 @@
           <div class="touch-btn" data-touch="aimUp">▲</div>
           <div class="touch-btn" data-touch="aimDown">▼</div>
         </div>
-        <div class="touch-btn touch-fire" data-touch="fire">STRZAŁ</div>
+        <div class="touch-btn touch-fire" data-touch="fire" data-i18n="fire">STRZAŁ</div>
       </div>
-      <div id="rotate-hint">Obróć telefon poziomo</div>
+      <div id="rotate-hint" data-i18n="rotate">Obróć telefon poziomo</div>
     </main>
     <script type="module" src="./src/main.ts"></script>
   </body>

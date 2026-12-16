@@ -1,4 +1,4 @@
-# Czołgi — remake gry taty, 20 lat później
+# Czołgi - remake gry taty, 20 lat później
 
 Prosta gra artyleryjska w przeglądarce. Dwa czołgi stoją w rogach ekranu, między nimi wzgórze, wieje wiatr. Ustawiasz lufę, ładujesz siłę spacją i strzelasz na wyczucie — toru lotu nie widać.
 

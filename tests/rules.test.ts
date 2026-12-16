@@ -15,7 +15,7 @@ function apply(s: MatchState, ...outs: ShotOutcome[]): MatchState {
 describe('parseRounds', () => {
   it.each([
     ['5', 5], [0, 1], [-3, 1], [50, 9], ['abc', 3], ['', 3], [undefined, 3], [2.7, 2],
-  ])('%s → %s', (input, expected) => {
+  ])('%s -> %s', (input, expected) => {
     expect(parseRounds(input)).toBe(expected);
   });
 });

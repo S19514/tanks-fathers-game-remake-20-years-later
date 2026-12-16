@@ -13,6 +13,9 @@ input[type=number] { width: 64px; }
 button { font-size: 18px; padding: 8px 28px; border: 0; border-radius: 6px; background: #6a8f4e; color: #fff; cursor: pointer; }
 button:hover { background: #7fa85f; }
 .help { margin: 4px 0 0; font-size: 13px; opacity: 0.7; }
+#lang-switch { position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; }
+#lang-switch button { font-size: 12px; padding: 3px 8px; background: transparent; border: 1px solid #6a8f4e; color: #f4f1e8; opacity: 0.6; }
+#lang-switch button.active { background: #6a8f4e; opacity: 1; }
 
 /* Touch controls: only on touchscreens, only during a match */
 .touch-only, #touch-controls, #rotate-hint { display: none; }

@@ -1,4 +1,5 @@
 import { TANK, WIND, WORLD } from './config';
+import { t } from './i18n';
 import { muzzle, tankPos, type Projectile, type Side, type Vec } from './physics';
 import type { MatchState } from './rules';
 import { surfaceY } from './terrain';
@@ -139,7 +140,7 @@ function drawHud(ctx: CanvasRenderingContext2D, s: MatchState, view: View): void
   ctx.textAlign = 'center';
   ctx.fillStyle = '#1c2b3a';
   ctx.font = '16px system-ui, sans-serif';
-  ctx.fillText(`Runda ${s.round}/${s.settings.rounds}  ·  tura: ${view.names[s.turn]}`, WORLD.width / 2, 12);
+  ctx.fillText(t('hudRound', { round: s.round, rounds: s.settings.rounds, name: view.names[s.turn] }), WORLD.width / 2, 12);
   drawWind(ctx, s.wind);
   ctx.textBaseline = 'alphabetic';
 }
@@ -151,7 +152,7 @@ function drawWind(ctx: CanvasRenderingContext2D, wind: number): void {
   const len = 10 + strength * 70;
   ctx.fillStyle = '#1c2b3a';
   ctx.font = '14px system-ui, sans-serif';
-  ctx.fillText(`wiatr ${Math.round(strength * 10)}`, cx, cy + 10);
+  ctx.fillText(t('wind', { value: Math.round(strength * 10) }), cx, cy + 10);
   if (strength < 0.03) {
     return;
   }

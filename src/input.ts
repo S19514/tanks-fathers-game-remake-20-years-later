@@ -90,6 +90,65 @@ export function keyToCommand(code: string, down: boolean): Command | null {
   return null;
 }
 
+export type TouchButton = 'aimUp' | 'aimDown' | 'fire';
+export type TouchPhase = 'down' | 'up' | 'cancel';
+
+// Maps an on-screen button press to the same commands the keyboard sends.
+// A cancelled touch (e.g. a notification pops up) never fires a shot.
+export function touchToCommand(button: string, phase: TouchPhase): [Command, boolean] | null {
+  if (button === 'aimUp' || button === 'aimDown') {
+    return [button, phase === 'down'];
+  }
+  if (button === 'fire') {
+    if (phase === 'down') {
+      return ['chargeStart', true];
+    }
+    if (phase === 'up') {
+      return ['chargeRelease', false];
+    }
+    return ['cancel', true];
+  }
+  return null;
+}
+
+export function bindTouch(root: HTMLElement, onCommand: (cmd: Command, active: boolean) => void): void {
+  root.addEventListener('contextmenu', (e) => e.preventDefault());
+  root.querySelectorAll<HTMLElement>('[data-touch]').forEach((btn) => {
+    const button = btn.dataset.touch ?? '';
+    let activePointer: number | null = null;
+    const send = (phase: TouchPhase) => {
+      const mapped = touchToCommand(button, phase);
+      if (mapped) {
+        onCommand(mapped[0], mapped[1]);
+      }
+    };
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (activePointer !== null) {
+        return;
+      }
+      activePointer = e.pointerId;
+      try {
+        btn.setPointerCapture(e.pointerId);
+      } catch {
+        // Not critical: capture just keeps the release on this button if the finger slides off.
+      }
+      btn.classList.add('pressed');
+      send('down');
+    });
+    const end = (phase: TouchPhase) => (e: PointerEvent) => {
+      if (e.pointerId !== activePointer) {
+        return;
+      }
+      activePointer = null;
+      btn.classList.remove('pressed');
+      send(phase);
+    };
+    btn.addEventListener('pointerup', end('up'));
+    btn.addEventListener('pointercancel', end('cancel'));
+  });
+}
+
 export function bindKeyboard(target: Window, onCommand: (cmd: Command, active: boolean) => void): () => void {
   const onKey = (down: boolean) => (e: KeyboardEvent) => {
     const cmd = keyToCommand(e.code, down);
